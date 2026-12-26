@@ -59,7 +59,7 @@ function PackageMesh({ pkg, onClick }: { pkg: Package3D; onClick: (id: number) =
     <mesh
       ref={ref}
       castShadow
-      onClick={(e) => {
+      onPointerDown={(e) => {
         e.stopPropagation();
         onClick(pkg.id);
       }}

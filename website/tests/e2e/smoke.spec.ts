@@ -59,6 +59,10 @@ test.describe("portal smoke", () => {
     const fallback = page.getByText(/3D is unavailable/);
     await expect(canvas.or(fallback)).toBeVisible({ timeout: 15000 });
     expect(errors.filter((e) => !e.includes("WebGL")).length).toBe(0);
+    // A package takes several seconds to reach the gate, so none can be missed yet.
+    await page.waitForTimeout(3000);
+    await expect(page.getByText(/^Missed/)).toHaveText("Missed 0");
+    if (await canvas.isVisible()) await expect(canvas).toBeInViewport({ ratio: 0.99 });
   });
 
   test("assessments bank validates and scores", async ({ page }) => {

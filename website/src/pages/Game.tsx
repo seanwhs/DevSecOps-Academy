@@ -16,7 +16,7 @@ function spawnTick(round: number): Omit<Package3D, "id">[] {
     const malicious = Math.random() < Math.min(0.22 + round * 0.06, 0.5);
     out.push({
       lane: [-0.8, 0, 0.8][Math.floor(Math.random() * 3)] ?? 0,
-      z: 4.5 + Math.random() * 0.5,
+      z: 3.6 + Math.random() * 0.4,
       speed: 0.012 + Math.random() * 0.01 + round * 0.0035,
       malicious,
       kind: malicious
@@ -36,6 +36,7 @@ export default function Game() {
   const raf = useRef<number>(0);
   const lastSpawn = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -50,6 +51,8 @@ export default function Game() {
     setPhase("playing");
     setSnap({ packages: [], score: 0, missed: 0, caught: 0, round: 1, timeLeft: ROUND_SECONDS });
     lastSpawn.current = performance.now();
+    // Bring the scoreboard and the whole game area into view.
+    requestAnimationFrame(() => hudRef.current?.scrollIntoView({ block: "start" }));
   };
 
   const onCatch = useCallback((id: number) => {
@@ -87,7 +90,7 @@ export default function Game() {
         let missed = s.missed;
         let score = s.score;
         for (const p of packages) {
-          if (!p.caught && p.z < -PIPE_END) {
+          if (!p.caught && p.z < PIPE_END) {
             if (p.malicious) {
               missed += 1;
               score = Math.max(0, score - 15);
@@ -128,7 +131,7 @@ export default function Game() {
         <Badge>React Three Fiber · supply-chain game</Badge>
       </header>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div ref={hudRef} className="flex scroll-mt-20 flex-wrap items-center gap-4">
         <button
           onClick={start}
           className="rounded-lg bg-[var(--primary)] px-5 py-2.5 font-semibold text-[#06222c] hover:brightness-110 cursor-pointer"
@@ -154,7 +157,7 @@ export default function Game() {
         </ul>
       </details>
 
-      <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-[var(--border)]" style={{ height: "clamp(320px, calc(100dvh - 200px), 480px)" }}>
+      <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-[var(--border)]" style={{ height: "clamp(320px, calc(100dvh - 160px), 480px)" }}>
         {webgl === false ? (
           <FallbackUI onStart={start} phase={phase} score={snap.score} />
         ) : (
