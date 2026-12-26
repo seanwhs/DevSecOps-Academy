@@ -18,7 +18,9 @@ export default function LiveDemo() {
   };
 
   return (
-    <div className="space-y-4">
+    // Full screen covers the whole page, toolbar included, so the exit button stays clickable.
+    // Only class names change, so the iframe is not reloaded.
+    <div className={fullscreen ? "fixed inset-0 z-50 space-y-4 overflow-auto bg-[#0b1c2c] p-4" : "space-y-4"}>
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Live Demo — PipelineForge sandbox</h1>
@@ -55,7 +57,7 @@ export default function LiveDemo() {
         </button>
       </div>
 
-      <Card className={fullscreen ? "fixed inset-2 z-50 overflow-auto" : ""}>
+      <Card>
         <CardHeader>
           <CardTitle className="text-sm text-[var(--dim)]">
             Embedded application · app/ bundle · relative asset base · offline-capable
