@@ -24,7 +24,7 @@ const tinyDoc = {
       id: "ch0", title: "Chapter 0",
       markdown: [
         "# Chapter 0 — Orientation",
-        "Applied body text about pipelines.",
+        "Applied body text about pipelines and canary deployments.",
         "",
         "## 0.7 A Worked Example",
         "Analytical content with numbers.",
@@ -51,6 +51,17 @@ function withRouter(ui: React.ReactElement, initial = "/") {
 }
 
 describe("Library filters", () => {
+  // Library loads all four JSON documents on mount. Node's fetch (Undici)
+  // requires absolute URLs, unlike the browser, so provide a deterministic
+  // fixture for these component tests.
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      json: async () => tinyDoc,
+    }) as Response));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it("lists all four documents and filters by kind", async () => {
     render(withRouter(<Library />));
     await waitFor(() => expect(screen.getAllByText(/Main Book/).length).toBeGreaterThan(0));
