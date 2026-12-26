@@ -3,7 +3,6 @@
  * persistence via the Part 6 storage adapter; portal bridge via postMessage.
  */
 import { executeRun, SCENARIOS } from "../engine/scenarios.js";
-import { formatReport } from "../cli/cli.js";
 import type { PipelineRun } from "../engine/types.js";
 import { createStorage, type StorageAdapter } from "../storage/index.js";
 
@@ -103,4 +102,3 @@ window.addEventListener("offline", updateOfflineBanner);
 populateScenarios();
 updateOfflineBanner();
 void renderHistory();
-void formatReport; // exported for parity checks (CLI/sandbox identical formatter)

@@ -73,7 +73,7 @@ function PackageMesh({ pkg, onClick }: { pkg: Package3D; onClick: (id: number) =
 function CameraRig() {
   useFrame(({ camera }) => {
     camera.position.set(0, 4.2, PIPE_LENGTH / 2 + 3.4);
-    camera.lookAt(0, 0, -2);
+    camera.lookAt(0, 0, 0.3); // keeps both the spawn point and the gate in frame
   });
   return null;
 }

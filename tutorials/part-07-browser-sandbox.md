@@ -8,7 +8,7 @@ A small typed web UI that runs scenarios in the browser, persists history throug
 
 ## The Concept
 
-The portal embeds this bundle in a sandboxed iframe (`sandbox="allow-scripts allow-same-origin"`), with Reset, Full-screen, and View-Source controls living in the *portal* (they postMessage and reload the iframe). The bundle itself must therefore be self-contained and relative: `vite.config.ts` sets `base: "./"` and `build.outDir` to the portal's public folder, so GitHub Pages sub-path deployment never leaks absolute `/assets/...` URLs.
+The portal embeds this bundle in a same-origin iframe (no `sandbox` attribute: combining `allow-scripts` with `allow-same-origin` would not isolate it), with Reset, Full-screen, and View-Source controls living in the *portal* (they postMessage and reload the iframe). The bundle itself must therefore be self-contained and relative: `vite.config.ts` sets `base: "./"` and `build.outDir` to the portal's public folder, so GitHub Pages sub-path deployment never leaks absolute `/assets/...` URLs.
 
 ```typescript
 // vite.config.ts (app)

@@ -2,9 +2,6 @@
 import { useRef, useState } from "react";
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "../components/ui";
 
-const SANDBOX_ATTRS =
-  "allow-scripts allow-same-origin allow-forms" as const;
-
 export default function LiveDemo() {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
@@ -69,7 +66,6 @@ export default function LiveDemo() {
               ref={frameRef}
               title="PipelineForge embedded application"
               src={`${import.meta.env.BASE_URL}app/index.html`}
-              sandbox={SANDBOX_ATTRS}
               className="h-[640px] w-full bg-[#0b1c2c]"
               onLoad={() => {
                 // surface the offline banner state inside the sandbox (it handles itself too)
@@ -78,8 +74,8 @@ export default function LiveDemo() {
             />
           </div>
           <p className="mt-3 text-xs text-[var(--dim)]">
-            The iframe is sandboxed (<code className="text-[var(--primary)]">allow-scripts allow-same-origin allow-forms</code>) with no
-            network access — when you are offline it still runs, showing “Running in client-side sandbox mode”.
+            The embedded app is part of this site and runs entirely in your browser. Once loaded, it keeps working offline and shows
+            “Running in client-side sandbox mode”.
           </p>
         </CardContent>
       </Card>

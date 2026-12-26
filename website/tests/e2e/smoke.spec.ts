@@ -41,6 +41,10 @@ test.describe("portal smoke", () => {
     await iframe.waitFor({ state: "attached" });
     const frame = page.frameLocator("iframe[title='PipelineForge embedded application']");
     await expect(frame.getByRole("heading", { name: "DevSecOps pipeline sandbox" })).toBeVisible({ timeout: 30000 });
+    // The sandbox script must actually run, not just serve its static HTML.
+    await expect(frame.locator("#scenario option")).not.toHaveCount(0);
+    await frame.getByRole("button", { name: "Run pipeline" }).click();
+    await expect(frame.locator("#stages tbody tr").first()).toBeVisible();
     await page.getByRole("button", { name: "Reset / Sandbox State" }).click();
     await page.getByRole("button", { name: /Full-screen/ }).click();
     await page.getByRole("button", { name: /Exit full screen/ }).click();

@@ -96,7 +96,7 @@ export default function Game() {
           }
         }
         const timeLeft = Math.max(0, s.timeLeft - dt / 1000);
-        const round = timeLeft < ROUND_SECONDS * (2 / 3) ? 2 : timeLeft < ROUND_SECONDS / 3 ? 3 : 1;
+        const round = timeLeft < ROUND_SECONDS / 3 ? 3 : timeLeft < ROUND_SECONDS * (2 / 3) ? 2 : 1;
         if (timeLeft <= 0) {
           setPhase("over");
           return { ...s, packages, missed, score, round, timeLeft: 0 };
@@ -144,7 +144,17 @@ export default function Game() {
         </div>
       </div>
 
-      <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-[var(--border)]" style={{ height: 480 }}>
+      <details open={phase !== "playing"} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-semibold">How to play</summary>
+        <ul className="mt-1 list-disc pl-5 text-[var(--dim)]">
+          <li>Press Start round. Packages travel up the pipeline toward the production gate.</li>
+          <li>Click or tap a <strong className="text-[#e36c5c]">red</strong> package to block it: 10 points plus a round bonus.</li>
+          <li>Leave <strong className="text-[var(--primary)]">cyan</strong> commits alone: blocking one costs 5 points.</li>
+          <li>A red package that reaches the gate costs 15 points. A game lasts {ROUND_SECONDS} seconds over 3 rounds, each faster than the last.</li>
+        </ul>
+      </details>
+
+      <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-[var(--border)]" style={{ height: "clamp(320px, calc(100dvh - 200px), 480px)" }}>
         {webgl === false ? (
           <FallbackUI onStart={start} phase={phase} score={snap.score} />
         ) : (
