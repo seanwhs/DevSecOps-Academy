@@ -1,0 +1,307 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "Q-CH0-001", "kind": "chapter-check", "topic": "orientation", "difficulty": "easy",
+      "question": "What is the clearest test that a team actually practices DevSecOps?",
+      "options": [
+        "The security team also knows how to operate Kubernetes",
+        "The fast path and the safe path are the same path",
+        "Every engineer owns a security scanner dashboard",
+        "Releases happen only after manual sign-off"
+      ],
+      "answerIndex": 1,
+      "rationale": "The book's Chapter 0 definition: success is when developers do not need to route around security to ship fast — speed and safety are one path. Tool ownership or sign-offs are proxies, not the test."
+    },
+    {
+      "id": "Q-CH0-002", "kind": "chapter-check", "topic": "orientation", "difficulty": "medium",
+      "question": "A bug found in design costs 'a conversation'; the same bug found in production costs…?",
+      "options": ["The same, if tests exist", "An incident review", "Nothing, because rollback", "A documentation update"],
+      "answerIndex": 1,
+      "rationale": "Chapter 0's cost framing: shift left AND shift right — defects discovered in production require an incident response, which is why both ends of the timeline deserve engineering."
+    },
+    {
+      "id": "Q-CH1-001", "kind": "chapter-check", "topic": "pipeline-metrics", "difficulty": "easy",
+      "question": "Which pair of DORA metrics must improve together to show real improvement?",
+      "options": [
+        "Deployment frequency with change failure rate",
+        "Lead time with team size",
+        "Frequency with lead time only",
+        "Failure rate with budget"
+      ],
+      "answerIndex": 0,
+      "rationale": "One speed metric paired with one stability metric: improving 'fast' while wrecking 'stable' (or vice versa) is not improvement. Frequency (speed) pairs with failure rate (stability)."
+    },
+    {
+      "id": "Q-CH1-002", "kind": "lab-checkpoint", "topic": "pipeline-metrics", "difficulty": "hard",
+      "question": "Little's Law (L = λW) says a team with 12 changes in flight completing 3 per week has a lead time of…",
+      "options": ["4 days", "4 weeks", "12 weeks", "Depends only on CI speed"],
+      "answerIndex": 1,
+      "rationale": "W = L/λ = 12/3 = 4 weeks. Queue depth between stages dominates lead time — which is why WIP caps beat faster CI runners."
+    },
+    {
+      "id": "Q-CH1-003", "kind": "lab-checkpoint", "topic": "gates", "difficulty": "medium",
+      "question": "Which is a machine-evaluable gate (policy as code) rather than a wish?",
+      "options": [
+        "No critical vulnerability may reach staging",
+        "The SCA stage fails if any dependency has CVSS > 9.0 without an approved exception",
+        "Code must be secure before release",
+        "Security reviews the release before launch"
+      ],
+      "answerIndex": 1,
+      "rationale": "A gate must be checkable by a machine with a defined condition. 'No vulnerabilities' and 'secure code' are wishes; the CVSS-with-exception rule fails identically every time."
+    },
+    {
+      "id": "Q-CH2-001", "kind": "chapter-check", "topic": "source-control", "difficulty": "medium",
+      "question": "What does dismiss_stale_reviews (stale-review dismissal) close?",
+      "options": [
+        "Direct pushes to main",
+        "New commits riding into an already-approved pull request",
+        "Unsigned commits",
+        "Merge commits in history"
+      ],
+      "answerIndex": 1,
+      "rationale": "Without dismissal, an approval from Friday still counts for code pushed Sunday. The setting invalidates approvals when the reviewed code changes — Chapter 2's stale-approval incident."
+    },
+    {
+      "id": "Q-CH2-002", "kind": "lab-checkpoint", "topic": "secrets", "difficulty": "easy",
+      "question": "A developer commits an API key, then deletes the file. What is the correct response?",
+      "options": [
+        "Nothing — the file is deleted",
+        "Rewrite history only",
+        "Rotate/revoke the credential immediately",
+        "Add the file to .gitignore"
+      ],
+      "answerIndex": 2,
+      "rationale": "History preserves the secret and clones may retain it forever. Rotation makes the leaked credential worthless — deletion is cosmetic; rotation is the fix (Chapter 2 pitfall trap)."
+    },
+    {
+      "id": "Q-CH3-001", "kind": "chapter-check", "topic": "ci", "difficulty": "medium",
+      "question": "Why is a flaky test worse than no test at all?",
+      "options": [
+        "It runs slowly",
+        "The team learns to click retry, so CI results stop meaning anything",
+        "It uses too much compute",
+        "It blocks feature flags"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 3's determinism rule: retry theater teaches the team that red is meaningless, and then a genuinely broken change can be retried into green. Quarantine-and-fix, never retry."
+    },
+    {
+      "id": "Q-CH3-002", "kind": "lab-checkpoint", "topic": "feature-flags", "difficulty": "hard",
+      "question": "Why does isEnabled() include the flag name in the hash input for rollout bucketing?",
+      "options": [
+        "To make hashing faster",
+        "To decorrelate users across flags, so rollouts are not secretly the same users",
+        "To support IPv6",
+        "To encrypt the user id"
+      ],
+      "answerIndex": 1,
+      "rationale": "Without the flag name, the same users land in the same bucket for every flag — rollouts become correlated and experiments lose validity (Lab 4's design requirement)."
+    },
+    {
+      "id": "Q-CH3-003", "kind": "chapter-check", "topic": "ci", "difficulty": "medium",
+      "question": "'Build once, promote everywhere' means…",
+      "options": [
+        "Rebuild the image per environment with per-env settings",
+        "Build one immutable artifact (digest) and move the same bytes through environments",
+        "Build only in production",
+        "Build weekly"
+      ],
+      "answerIndex": 1,
+      "rationale": "The artifact tested at 10 a.m. must be the artifact deployed at 4 p.m.; environment differences are configuration, not rebuilds. This is what makes rollback 'move the previous digest back'."
+    },
+    {
+      "id": "Q-CH4-001", "kind": "chapter-check", "topic": "supply-chain", "difficulty": "easy",
+      "question": "What is an SBOM for?",
+      "options": [
+        "Scanning code style",
+        "A machine-readable ingredients label that turns 'are we affected?' into a query",
+        "Blocking all third-party code",
+        "Signing commits"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 4: an SBOM (SPDX/CycloneDX) inventories components per release, so the next industry-wide advisory is answered by a database query, not a three-day archaeology sprint."
+    },
+    {
+      "id": "Q-CH4-002", "kind": "lab-checkpoint", "topic": "supply-chain", "difficulty": "medium",
+      "question": "Two services contain a vulnerable library. One calls the vulnerable function with attacker input; the other never calls it. What changes?",
+      "options": [
+        "Nothing — same severity, same priority",
+        "Reachability: the first is urgent, the second can wait for the scheduled upgrade",
+        "Both must be deleted",
+        "Only the version matters"
+      ],
+      "answerIndex": 1,
+      "rationale": "Reachability analysis turns severity noise into priorities: severity alone is not the decision — whether the vulnerable path is exercised is (Chapter 5's triage, Lab 5)."
+    },
+    {
+      "id": "Q-CH4-003", "kind": "chapter-check", "topic": "secrets", "difficulty": "hard",
+      "question": "A 'verified' secret-scanning finding differs from an expired one because…",
+      "options": [
+        "It is in a test file",
+        "The credential format matches AND the key would still authenticate — it is live: an emergency",
+        "It is longer",
+        "It is base64-encoded"
+      ],
+      "answerIndex": 1,
+      "rationale": "Verified = live credential = immediate rotation. Expired findings are hygiene tickets. Obfuscation (base64/splitting) never makes a secret safe — anything a program can reassemble, an attacker can."
+    },
+    {
+      "id": "Q-CH5-001", "kind": "chapter-check", "topic": "sast-dast", "difficulty": "medium",
+      "question": "What do SAST and DAST each see that the other cannot?",
+      "options": [
+        "SAST sees the assembled runtime; DAST sees the exact line",
+        "SAST sees the exact line pre-deploy; DAST sees the fully assembled, configured system",
+        "Both see the same things",
+        "SAST only works in production"
+      ],
+      "answerIndex": 1,
+      "rationale": "SAST reads the code you wrote (line-level, pre-deploy); DAST probes the running system (cross-service flows, configuration-dependent flaws). They are complements — Chapter 5."
+    },
+    {
+      "id": "Q-CH5-002", "kind": "lab-checkpoint", "topic": "sast-dast", "difficulty": "hard",
+      "question": "Why roll out SAST in report mode before enabling blocking?",
+      "options": [
+        "It is cheaper",
+        "To tune noise first — otherwise false positives teach the team to ignore (or blanket-suppress) the tool",
+        "Because blocking is illegal at first",
+        "To satisfy the auditor"
+      ],
+      "answerIndex": 1,
+      "rationale": "The suppression-audit pitfall: 300 style findings on day one produce a blanket '# nosemgrep', and the gate becomes decoration forever. Report mode → tune → gate, with suppression counts audited monthly."
+    },
+    {
+      "id": "Q-CH6-001", "kind": "chapter-check", "topic": "containers-iac", "difficulty": "medium",
+      "question": "What makes a Terraform 'replacement' more dangerous than an in-place update?",
+      "options": [
+        "It is slower",
+        "The resource is destroyed and recreated — an outage window nobody asked for",
+        "It costs more",
+        "It cannot be reviewed"
+      ],
+      "answerIndex": 1,
+      "rationale": "Lab 7: an unpinned AMI turns 'bump instance size' into destroy-and-recreate for a database-backed server. Every plan line must map to the PR's declared intent."
+    },
+    {
+      "id": "Q-CH6-002", "kind": "chapter-check", "topic": "containers-iac", "difficulty": "medium",
+      "question": "Compliance-as-code's deep benefit is…",
+      "options": [
+        "Faster laptops",
+        "Controls are policy files: reviewed, versioned, machine-checked — and their CI results ARE the audit evidence",
+        "Removing the need for auditors",
+        "Avoiding encryption"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 6/9: a control is a file, a file is code, and evidence is generated as a side effect of shipping — turning audit week into any other week."
+    },
+    {
+      "id": "Q-CH7-001", "kind": "chapter-check", "topic": "delivery", "difficulty": "hard",
+      "question": "Why do technical metrics miss a double-charge bug during a canary?",
+      "options": [
+        "They are sampled too rarely",
+        "Double-charging is success-shaped: no errors, normal latency — only the business metric (net settlement delta) moves",
+        "Canaries are too small",
+        "Customers do not notice"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 7's case study: error rate and latency stayed flat while merchants were double-charged on partial batch retries. Success-shaped failures need business-metric gates."
+    },
+    {
+      "id": "Q-CH7-002", "kind": "lab-checkpoint", "topic": "delivery", "difficulty": "hard",
+      "question": "In expand–migrate–contract, why is 'contract' (drop the old column) last and slow?",
+      "options": [
+        "Databases are slow",
+        "It is the only irreversible beat — performed weeks later, after clean integrity checks, with a backup snapshot",
+        "It needs the DBA",
+        "Locks are cheaper at night"
+      ],
+      "answerIndex": 1,
+      "rationale": "Every earlier beat is reversible by reverting the deploy; dropping the column is not. Chapter 7's worked example sequences it after a full cycle of clean checks."
+    },
+    {
+      "id": "Q-CH7-003", "kind": "exam", "topic": "delivery", "difficulty": "hard",
+      "question": "Why does deploying more often reduce risk per unit of delivered value?",
+      "options": [
+        "It does not — fewer deploys are safer",
+        "Small deploys carry fewer changes, so failure probability per deploy and the culprit set are both smaller",
+        "Weekend deploys are quieter",
+        "Canaries need traffic"
+      ],
+      "answerIndex": 1,
+      "rationale": "Defects ride on changes: a quarterly release bundles a quarter of changes and a quarter-wide culprit set. Daily small deploys have small per-deploy risk and instant blame — 'if it hurts, do it more often'."
+    },
+    {
+      "id": "Q-CH8-001", "kind": "lab-checkpoint", "topic": "operations", "difficulty": "hard",
+      "question": "The alert that pages correctly is…",
+      "options": [
+        "Any CPU spike above 80%",
+        "Budget-burn based: 14.4× over 5m AND 1h (fast) or 3× over 6h AND 1d (chronic) — about 2% of budget per page",
+        "Every log error",
+        "p99 latency doubled"
+      ],
+      "answerIndex": 1,
+      "rationale": "Lab 9: 99.9%/28d ≈ 40 minutes of budget; a page must be worth waking a human (~2% of budget). CPU spikes and sub-SLO latency become tickets — 'the page that matters must be the page that is rare'."
+    },
+    {
+      "id": "Q-CH8-002", "kind": "chapter-check", "topic": "operations", "difficulty": "easy",
+      "question": "First action in an incident, per the book's first-hour pattern?",
+      "options": [
+        "Root-cause analysis",
+        "Declare the incident and stabilize (usually rollback)",
+        "Write the postmortem",
+        "Email all customers"
+      ],
+      "answerIndex": 1,
+      "rationale": "Declare → stabilize → communicate → preserve → learn. Diagnosis happens after the patient is breathing; the fastest safe path is usually Chapter 7's rollback."
+    },
+    {
+      "id": "Q-CH9-001", "kind": "chapter-check", "topic": "governance", "difficulty": "medium",
+      "question": "Why must an accepted risk carry an expiry date?",
+      "options": [
+        "For formatting",
+        "An accepted risk without expiry is a decision made once, silently, forever — expiry forces conscious renewal or a fix",
+        "Auditors like dates",
+        "It shortens the register"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 9's risk register: exceptions everywhere in this book (findings, flags, risks) get owners, dates, and quarterly review — the expiry is the load-bearing part."
+    },
+    {
+      "id": "Q-CH9-002", "kind": "exam", "topic": "governance", "difficulty": "medium",
+      "question": "What makes audit evidence tamper-evident in a pipeline-governed team?",
+      "options": [
+        "It is stored as PDF",
+        "Hashed at generation time with the hash in an append-only chain (signed for high-stakes artifacts)",
+        "It is emailed to the auditor",
+        "It is handwritten"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 9's evidence-integrity section: re-hash and compare against the chain — a mismatch proves an edit. Quarterly rehearsals restore and verify a random sample."
+    },
+    {
+      "id": "Q-CH10-001", "kind": "exam", "topic": "ai-agents", "difficulty": "hard",
+      "question": "The correct defense against prompt injection in an AI agent is primarily…",
+      "options": [
+        "Better prompt wording",
+        "Structural: least-privilege scoped credentials, logged actions, human gates on consequential verbs, sandboxed egress, evaluation suites in CI",
+        "Banning all AI",
+        "Longer system prompts"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 10: no full string-level sanitization exists today — capability separation means an injected instruction cannot make a read-only agent write. The analogy to SQL injection is channel conflation; the defense is structural."
+    },
+    {
+      "id": "Q-CH10-002", "kind": "chapter-check", "topic": "ai-agents", "difficulty": "medium",
+      "question": "Why is shadow mode (model scores live traffic without acting) not optional for decision-making models?",
+      "options": [
+        "To save GPU cost",
+        "Offline evaluation cannot catch production data-pipeline skew — only running beside production reveals right-but-late scores",
+        "Regulators require it in writing",
+        "To train the next model"
+      ],
+      "answerIndex": 1,
+      "rationale": "Chapter 10's case study: the fraud model looked excellent offline but its features lagged 40 minutes in production — a skew only shadow mode exposed. MLOps is the book's loop with new artifact classes."
+    }
+  ]
+}

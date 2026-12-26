@@ -1,0 +1,30 @@
+{
+  "name": "pipelineforge",
+  "description": "PipelineForge - a deterministic DevSecOps pipeline simulator (engine, CLI and browser sandbox)",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "pipelineforge": "./dist-cli/cli.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "build:web": "vite build",
+    "build": "npm run build:cli && npm run build:web",
+    "dev": "vite",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.3",
+    "vitest": "^3.1.3"
+  }
+}

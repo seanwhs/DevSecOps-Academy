@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0.0",
+  "figures": [
+    {
+      "files": [
+        "advisory-mix.png",
+        "burn-rate.png",
+        "canary-gates.png",
+        "commit-journey.png",
+        "dora-maturity.png",
+        "precision-recall.png",
+        "reconciliation-loop.png",
+        "test-pyramid.png"
+      ],
+      "author": "DevSecOps Academy (generated with matplotlib)",
+      "license": "CC BY-SA 4.0",
+      "note": "Illustrative modeling parameters / sample data \u2014 captions in the book state this."
+    },
+    {
+      "files": [
+        "cartoon-alert-fatigue.png",
+        "cartoon-canary.png",
+        "cartoon-deploy.png",
+        "cartoon-supply-chain.png"
+      ],
+      "author": "AI-generated illustration for the DevSecOps Academy course (z-ai image generation)",
+      "license": "CC BY-SA 4.0",
+      "note": "Wordless cartoon panels; marked as illustrative in captions."
+    }
+  ],
+  "third_party_media": []
+}

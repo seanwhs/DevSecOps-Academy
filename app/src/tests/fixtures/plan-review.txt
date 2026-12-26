@@ -1,0 +1,36 @@
+TERRAFORM PLAN REVIEW — Lab 7 specimen (illustrative sample; apply output shape)
+PR title: "bump instance size"
+Command: terraform plan -out=tfplan
+
+Terraform will perform the following actions:
+
+  # aws_instance.app_server[0] will be updated in-place
+  ~ resource "aws_instance" "app_server" {
+      ~ instance_type = "t3.medium" -> "t3.large"
+        tags          = { "env" = "staging", "team" = "payments" }
+    }
+
+  # aws_instance.app_server[1] must be replaced   <- UNEXPECTED: replacement
+  ~ resource "aws_instance" "app_server" {
+      ~ ami           = "ami-0abc1234" -> "ami-0def5678"   # unpinned data source:
+        # data "aws_ami" "base" { most_recent = true }   # floated to a new image
+      ~ instance_type = "t3.medium" -> "t3.large"
+    }
+
+  # aws_security_group_rule.db_public will be created   <- UNEXPECTED: security regression
+  + resource "aws_security_group_rule" "db_public" {
+      + type              = "ingress"
+      + from_port         = 5432
+      + to_port           = 5432
+      + protocol          = "tcp"
+      + cidr_blocks       = ["0.0.0.0/0"]
+    }
+
+  # aws_s3_bucket.exports will be updated in-place   <- UNEXPECTED: hygiene
+  ~ resource "aws_s3_bucket" "exports" {
+      ~ tags = {
+          - "owner" = "payments"   # tagging standard moved to a new key, removed here
+        }
+    }
+
+Plan: 1 to add, 2 to change, 1 to destroy.

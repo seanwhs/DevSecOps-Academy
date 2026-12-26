@@ -1,0 +1,73 @@
+name: Deploy portal to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  audit-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            website/package-lock.json
+
+      # ── Reference application: install, test, build ──
+      - name: Install app dependencies
+        run: npm ci --prefix app
+      - name: App unit/integration tests (Vitest)
+        run: npm test --prefix app
+      - name: Build app (CLI + sandbox bundle → website/public/app)
+        run: npm run build --prefix app
+
+      # ── Portal: install, test, build with VITE_BASE ──
+      - name: Install website dependencies
+        run: npm ci --prefix website
+      - name: Website unit/component tests (Vitest + Testing Library)
+        run: npm test --prefix website
+      - name: Build portal with sub-path base
+        run: npm run build --prefix website
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+
+      # ── Gates ──
+      - name: Repository audits (FOSS, hygiene, schema, base, lockfile)
+        run: node scripts/audit/audit-repo.mjs
+
+      # ── E2E smoke (Playwright) ──
+      - name: E2E smoke tests
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+        working-directory: website
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: audit-test-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

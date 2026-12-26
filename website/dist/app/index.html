@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PipelineForge Sandbox</title>
+    <style>
+      :root {
+        --bg: #0b1c2c; --surface: #132c42; --primary: #37dcf2; --accent: #ff862f;
+        --text: #eaf2f8; --dim: #9fb3c4; --good: #52c7a5; --bad: #e36c5c;
+        font-family: 'Inter', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+      header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      h1 { font-size: 18px; margin: 0; letter-spacing: 0.02em; }
+      .kicker { color: var(--primary); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+      .banner { margin-top: 10px; font-size: 12px; color: var(--accent); border: 1px dashed var(--accent); border-radius: 8px; padding: 6px 10px; display: none; }
+      .banner.visible { display: block; }
+      .controls { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      select, input, button {
+        background: var(--surface); color: var(--text); border: 1px solid rgba(55,220,242,.3);
+        border-radius: 8px; padding: 7px 10px; font-size: 13px;
+      }
+      button.primary { background: var(--primary); color: #06222c; font-weight: 700; cursor: pointer; }
+      button.primary:hover { filter: brightness(1.08); }
+      .verdict { margin-top: 14px; border-radius: 10px; padding: 12px 14px; font-weight: 700; display: none; }
+      .verdict.passed { display: block; background: rgba(82,199,165,.14); color: var(--good); border: 1px solid var(--good); }
+      .verdict.blocked, .verdict.failed { display: block; background: rgba(227,108,92,.14); color: var(--bad); border: 1px solid var(--bad); }
+      table { margin-top: 14px; width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(159,179,196,.18); }
+      th { color: var(--primary); font-weight: 600; }
+      .st { font-weight: 700; }
+      .st.passed { color: var(--good); } .st.blocked { color: var(--bad); }
+      .findings { margin-top: 12px; font-size: 12.5px; }
+      .findings li { margin-bottom: 4px; }
+      .sev { font-family: monospace; font-size: 11px; padding: 1px 6px; border-radius: 6px; margin-right: 6px; }
+      .sev.critical, .sev.high { background: rgba(227,108,92,.2); color: var(--bad); }
+      .sev.medium { background: rgba(255,134,47,.18); color: var(--accent); }
+      .sev.low, .sev.info { background: rgba(159,179,196,.18); color: var(--dim); }
+      .history { margin-top: 16px; font-size: 12px; color: var(--dim); }
+      .mono { font-family: 'JetBrains Mono', monospace; }
+      footer { margin-top: 18px; font-size: 11px; color: var(--dim); }
+    </style>
+    <script type="module" crossorigin src="./assets/index-B9kOILbw.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="kicker">PipelineForge</span>
+      <h1>DevSecOps pipeline sandbox</h1>
+    </header>
+    <div id="offline-banner" class="banner">Running in client-side sandbox mode — runs persist only in this browser.</div>
+    <div class="controls">
+      <label for="scenario">Scenario</label>
+      <select id="scenario"></select>
+      <label for="seed">Seed</label>
+      <input id="seed" type="number" value="42" style="width:80px" />
+      <label for="policy">Policy</label>
+      <select id="policy">
+        <option value="relaxed">relaxed</option>
+        <option value="standard" selected>standard</option>
+        <option value="strict">strict</option>
+      </select>
+      <button id="run" class="primary">Run pipeline</button>
+      <button id="reset" title="Clear sandbox state">Reset</button>
+    </div>
+    <div id="verdict" class="verdict"></div>
+    <table id="stages" aria-live="polite">
+      <thead><tr><th>Stage</th><th>Status</th><th>Duration</th><th>Artifacts</th><th>Findings</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="findings" class="findings"></div>
+    <div id="history" class="history"></div>
+    <footer>Laboratory simulation for the DevSecOps Academy course — deterministic by seed. MIT licensed.</footer>
+  </body>
+</html>

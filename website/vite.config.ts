@@ -1,0 +1,18 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+// GitHub Pages sub-path deployment: `const base = process.env.VITE_BASE ?? "/";`
+const base = process.env.VITE_BASE ?? "/";
+
+export default defineConfig({
+  base,
+  plugins: [react(), tailwindcss()],
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./tests/setup.ts",
+    include: ["tests/**/*.test.{ts,tsx}"],
+    css: false,
+  },
+});
