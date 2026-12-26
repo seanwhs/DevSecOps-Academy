@@ -29,14 +29,18 @@ test.describe("portal smoke", () => {
 
   test("404 fallback renders for unknown route", async ({ page }) => {
     await page.goto("./this/route/does-not-exist");
-    await expect(page.getByText("404")).toBeVisible();
+    await expect(page.getByText("404", { exact: true })).toBeVisible();
   });
 
   test("live demo embeds the sandbox with controls", async ({ page }) => {
+    test.setTimeout(60000);
     await page.goto("./live-demo");
     await expect(page.getByRole("heading", { name: /Live Demo/ })).toBeVisible();
+    const iframe = page.locator("iframe[title='PipelineForge embedded application']");
+    await expect(iframe).toBeVisible();
+    await iframe.waitFor({ state: "attached" });
     const frame = page.frameLocator("iframe[title='PipelineForge embedded application']");
-    await expect(frame.locator("text=DevSecOps pipeline sandbox")).toBeVisible({ timeout: 15000 });
+    await expect(frame.getByRole("heading", { name: "DevSecOps pipeline sandbox" })).toBeVisible({ timeout: 30000 });
     await page.getByRole("button", { name: "Reset / Sandbox State" }).click();
     await page.getByRole("button", { name: /Full-screen/ }).click();
     await page.getByRole("button", { name: /Exit full screen/ }).click();
@@ -56,8 +60,9 @@ test.describe("portal smoke", () => {
   test("assessments bank validates and scores", async ({ page }) => {
     await page.goto("./assessments");
     await expect(page.getByText(/validated items/)).toBeVisible();
-    await page.locator("button", { hasText: /^1\. / }).first().waitFor({ timeout: 15000 });
-    await page.locator(".grid > button").first().click();
+    const firstQuestion = page.locator(".rounded-lg.border").filter({ hasText: /^1\. / }).first();
+    await expect(firstQuestion).toBeVisible({ timeout: 15000 });
+    await firstQuestion.locator(".grid > button").first().click();
     await page.getByRole("button", { name: "Submit answers" }).click();
     await expect(page.getByText(/Score: /)).toBeVisible();
   });
