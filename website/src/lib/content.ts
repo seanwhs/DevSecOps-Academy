@@ -77,7 +77,7 @@ export function parseMarkdown(md: string): Block[] {
       while (i < lines.length && (lines[i] ?? "").trim() !== ":::") { inner.push(lines[i] ?? ""); i += 1; }
       i += 1;
       if (kind === "figure") {
-        blocks.push({ t: "fig", path: inner[0]?.trim() ?? "", caption: inner.slice(1).join(" ").trim() });
+        blocks.push({ t: "fig", path: title ?? "", caption: inner.join(" ").trim() });
       } else if (kind === "frame" || kind === "concept" || kind === "pitfall") {
         blocks.push({ t: "box", kind, title, body: inner.filter((s) => s.trim()) });
       }

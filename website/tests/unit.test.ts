@@ -166,6 +166,7 @@ describe("markdown mini-parser", () => {
     const box = blocks.find((b) => b.t === "box") as { kind: string; title: string | null };
     expect(box.kind).toBe("concept");
     expect(box.title).toBe("Key Concept");
+    expect(blocks.at(-1)).toEqual({ t: "fig", path: "charts/x.png", caption: "Caption here." });
   });
 
   it("search text extraction finds terms across chapters", () => {

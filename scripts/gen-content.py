@@ -38,6 +38,17 @@ def chapters_from(paths):
     return out
 
 
+def merge_addenda(chapters):
+    """Append each add-chNN section to the chapter before it."""
+    out = []
+    for c in chapters:
+        if c["id"].startswith("add-"):
+            out[-1]["markdown"] = out[-1]["markdown"].rstrip() + "\n\n" + c["markdown"].lstrip()
+        else:
+            out.append(c)
+    return out
+
+
 def main() -> None:
     CONTENT.mkdir(parents=True, exist_ok=True)
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
@@ -60,7 +71,7 @@ def main() -> None:
         "kind": "book",
         "title": "Main Book — DevSecOps Foundations & Practice",
         "description": "Building Secure, High-Velocity Delivery Pipelines — complete Draft Edition text with figures.",
-        "chapters": chapters_from(book_paths) + chapters_from([(SRC / "99-appendix.md", "Appendices")]),
+        "chapters": merge_addenda(chapters_from(book_paths)) + chapters_from([(SRC / "99-appendix.md", "Appendices")]),
     }
     (CONTENT / "main-book.json").write_text(json.dumps(main_book, ensure_ascii=False, indent=1), encoding="utf-8")
 
