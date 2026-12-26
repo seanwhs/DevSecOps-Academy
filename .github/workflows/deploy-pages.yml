@@ -1,3 +1,4 @@
+
 name: Deploy portal to GitHub Pages
 
 on:
@@ -31,16 +32,20 @@ jobs:
       # ── Reference application: install, test, build ──
       - name: Install app dependencies
         run: npm ci --prefix app
+
       - name: App unit/integration tests (Vitest)
         run: npm test --prefix app
+
       - name: Build app (CLI + sandbox bundle → website/public/app)
         run: npm run build --prefix app
 
       # ── Portal: install, test, build with VITE_BASE ──
       - name: Install website dependencies
         run: npm ci --prefix website
+
       - name: Website unit/component tests (Vitest + Testing Library)
         run: npm test --prefix website
+
       - name: Build portal with sub-path base
         run: npm run build --prefix website
         env:
@@ -59,6 +64,19 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
 
+      # ── Upload Playwright debugging files ──
+      - name: Upload Playwright traces and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: |
+            website/test-results/
+            website/playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
+
+      # ── Upload Pages artifact ──
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
